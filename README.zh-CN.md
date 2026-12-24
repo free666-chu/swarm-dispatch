@@ -1,59 +1,105 @@
-# swarm-dispatch
+<p align="center">
+  <img src="assets/branding/logo.png" width="150" alt="swarm-dispatch">
+</p>
 
-**选择语言 · Choose your language：**
-[English](README.en.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md)
+<h1 align="center">swarm-dispatch</h1>
 
-> 基于 **swarms + DeepSeek** 的蜂群式多智能体协作系统：一句需求 → 任务 DAG → 并行 Worker → 交叉投票 → 汇总成稿，自带本地 Web 控制台。
+<h3 align="center">把复杂任务拆给一群 Agent：分工、互评、汇总成稿</h3>
 
-## 下载
+<p align="center">
+  <a href="https://github.com/free666-chu/swarm-dispatch/releases/latest"><img src="https://img.shields.io/badge/release-v1.0.0-D4AF37?style=for-the-badge" alt="release"></a>
+  <img src="https://img.shields.io/badge/python-3.11%2B-3776AB?style=for-the-badge&amp;logo=python&amp;logoColor=white" alt="python">
+  <img src="https://img.shields.io/badge/platform-Windows-0078D4?style=for-the-badge" alt="platform">
+  <img src="https://img.shields.io/badge/agents-4%20roles-D4AF37?style=for-the-badge" alt="agents">
+  <img src="https://img.shields.io/badge/console-127.0.0.1%3A8848-1f1f1f?style=for-the-badge" alt="console">
+</p>
 
-最新发行版：**[v1.0.0 源码包](https://github.com/free666-chu/swarm-dispatch/releases/latest)** —— 约 2 MB、428 个文件，解压后按下面的「快速开始」装即可。包里**不含**虚拟环境、本地模型、任何密钥与会话数据。
+<p align="center">
+  <a href="README.en.md"><img src="https://img.shields.io/badge/English-1f1f1f?style=for-the-badge" alt="English"></a>
+  <a href="README.zh-CN.md"><img src="https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-D4AF37?style=for-the-badge" alt="简体中文"></a>
+  <a href="README.zh-TW.md"><img src="https://img.shields.io/badge/%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87-1f1f1f?style=for-the-badge" alt="繁體中文"></a>
+  <a href="README.ja.md"><img src="https://img.shields.io/badge/%E6%97%A5%E6%9C%AC%E8%AA%9E-1f1f1f?style=for-the-badge" alt="日本語"></a>
+</p>
 
-## 视觉预览
+<p align="center">
+  <a href="#这是什么">这是什么</a> ·
+  <a href="#核心能力">核心能力</a> ·
+  <a href="#工作原理">工作原理</a> ·
+  <a href="#快速开始">快速开始</a> ·
+  <a href="#配置项">配置项</a> ·
+  <a href="#安全设计">安全设计</a> ·
+  <a href="https://github.com/free666-chu/swarm-dispatch/releases">发行版</a>
+</p>
 
-下面这组图是给本项目做的**概念视觉**（AI 生成，黑金科幻风）：把“蜂群协作”拆成网络拓扑、指挥中心、蜂巢硬件、蜂后本体四种意象。
+---
+
+## 这是什么
+
+常见做法是把需求丢给一个模型，等它一次给出答案。swarm-dispatch 换了条路：先把需求拆成一张带依赖的任务图，交给多个 Agent 分工完成，再由评审环节互相挑错，最后汇总成一份成稿。
+
+全部在本机运行，配一个只监听 `127.0.0.1` 的网页控制台：任务状态、事件流、产出文件都在一处可见。
+
+## 角色分工
+
+| 角色 | 职责 |
+|:--|:--|
+| **Queen** | 把需求拆成任务图，写清每一步的交付标准 |
+| **Builder** | 并行执行各自任务，可调用联网检索、代码执行、文档与图表生成 |
+| **Critic** | 检查产出是否达标、是否重复，多候选走投票 |
+| **Recorder** | 把通过评审的结果合并成一份可直接使用的文档 |
+
+## 适用场景
+
+- 多步骤、彼此依赖的长任务：调研报告、方案对比、资料整理、技术选型
+- 需要“写—评—改”多轮打磨的文稿
+- 希望不同环节使用不同模型：强模型负责拆解与裁决，快模型负责批量执行
+- 要求数据只留在本机的场景
+
+不适合：一句话即可回答的问题，以及对响应时延极敏感的任务。
+
+## 核心能力
+
+| 能力 | 说明 |
+|:--|:--|
+| 任务图调度 | 依赖未满足的任务不进入执行队列，同一任务不会被重复领取 |
+| 断点续跑 | 任务图与结果持久化，进程中断后可从上次进度继续 |
+| 任务追加 | 在已有任务图后追加新需求，旧结果保留，新任务可依赖旧任务 |
+| 多模型路由 | 按角色或按 Agent 指定不同模型，主模型失败时按备用链降级 |
+| 质量闸门 | 过短、重复或空话套话的产出会被退回重排；多候选走投票与裁判挑选 |
+| 权限隔离 | 读文件、写文件、联网三类能力分别授权 |
+| 工具调用 | 联网检索、代码执行、Excel / PPT / 图片生成 |
+| 本地控制台 | 单文件页面 + 标准库 HTTP 服务，仅监听 127.0.0.1 |
+| 数据与代码分离 | 会话数据与密钥存放在程序目录之外，代码可独立发布 |
+
+## 工作原理
+
+```
+需求
+  │
+  ▼
+Queen 拆解 ──► 任务图（带依赖，可续跑、可追加）
+  │
+  ├─► Builder A ─┐
+  ├─► Builder B ─┼─► Critic 交叉评审 / 投票 ─► Recorder 汇总成稿
+  └─► Builder C ─┘
+```
+
+## 视觉
+
+项目概念视觉，AI 生成，黑金科幻风格，从四个角度表达“蜂群协作”。
 
 | | |
-|---|---|
+|:--:|:--:|
 | ![蜂群网络](assets/sci-fi/01-swarm-network.jpg) | ![指挥中心](assets/sci-fi/02-command-center.jpg) |
-| **蜂群网络**：中心 Queen 节点向四周发散，几十个执行节点由金色能量线连成拓扑——对应任务 DAG 的调度结构 | **指挥中心**：三面全息屏分别是任务图、代码与数据流、进度卡片——对应本地 Web 控制台的三栏布局 |
+| **蜂群网络**：中心节点向四周发散，执行节点由能量线连成拓扑 | **指挥中心**：任务图、代码与数据流、进度卡片三块屏 |
 | ![蜂巢装甲](assets/sci-fi/03-hive-armor.jpg) | ![机械蜂后](assets/sci-fi/04-mecha-queen.jpg) |
-| **蜂巢装甲**：六边形格子里嵌着电路与光纤——对应权限隔离与资源治理的“硬边界” | **机械蜂后**：金色合金躯体、腹部能量核心、电弧振翅——对应负责拆解与裁决的 Queen |
-
-## 它怎么跑
-
-```
-一句需求
-   │
-   ▼
- Queen 拆解 ──► 任务 DAG（带依赖关系，可断点续跑、可持续追加）
-   │
-   ├─► Builder A ─┐
-   ├─► Builder B ─┼─► Critic 交叉评审 / 多票表决 ─► Recorder 汇总成稿
-   └─► Builder C ─┘
-```
-
-- **Queen**：把需求拆成带依赖的任务图，写清每步的具体要求
-- **Builder**：并行执行，可真正调用联网检索、跑代码、生成 Excel/PPT/图片
-- **Critic**：挑漏洞、算共识度，多方案走投票
-- **Recorder**：把结论汇总成可直接交付的文档
-
-## 核心特性
-
-| 特性 | 说明 |
-|---|---|
-| 任务 DAG 调度 | 依赖不满足不出队，同一任务不会被两个 Worker 抢走 |
-| 三道闸门 | 权限隔离（读/写/联网分权）、反偷懒（太短/复读/套话打回重排）、投票表决 |
-| 长期任务 | `--append` 在已有任务图后追新需求，旧结果保留、新任务可依赖旧任务 |
-| 多模型混用 | 按角色/Agent 指定不同模型，主模型报错按备用模型降级 |
-| 断点续跑 | 进程被杀后 `--resume` 从上次进度继续 |
-| 数据分离 | 会话数据与密钥存放在程序目录之外，代码可直接公开 |
-| 本地控制台 | 单文件页面 + stdlib HTTP 服务，只监听 127.0.0.1 |
+| **蜂巢装甲**：六边形格栅中的电路与光纤，表达权限与资源的硬边界 | **机械蜂后**：负责拆解与裁决的调度者形象 |
 
 ## 快速开始
 
+最新发行版：**[v1.0.0 源码包](https://github.com/free666-chu/swarm-dispatch/releases/latest)**（约 2 MB），解压后：
+
 ```bash
-git clone https://github.com/free666-chu/swarm-dispatch.git
 cd swarm-dispatch
 
 python -m venv swarms/.venv
@@ -61,32 +107,48 @@ swarms/.venv/Scripts/activate          # Windows；macOS/Linux 用 source swarms
 pip install -r swarms/requirements.txt
 pip install -e swarms/
 
-# 密钥放在程序目录之外，不会随代码提交
+# 密钥与数据放在程序目录之外
 mkdir ../swarm_data && cp .env.example ../swarm_data/.env
 # 编辑 ../swarm_data/.env，填入 DEEPSEEK_API_KEY
 
-python run_swarm.py --goal "给出你的需求"
+python run_swarm.py --goal "在这里写需求"
 ```
 
-Windows 用户可直接双击 `start_swarm.bat`，按菜单打开本地控制台（默认 http://127.0.0.1:8848）。
+Windows 也可直接双击 `start_swarm.bat`，从菜单启动本地控制台（默认 http://127.0.0.1:8848）。
+
+## 配置项
+
+| 变量 | 作用 | 默认 |
+|:--|:--|:--|
+| `DEEPSEEK_API_KEY` | 模型服务密钥 | 必填 |
+| `SWARM_MODEL_MAP` | 角色 / Agent 到模型的映射（JSON） | 空，全部用默认模型 |
+| `SWARM_MODEL_FALLBACK` | 备用模型链，逗号分隔 | 空 |
+| `SWARM_ENV_FILE` | 指定配置文件路径 | 自动查找 |
+| `SWARM_DATA_DIR` | 数据目录 | 程序目录同级的 `swarm_data` |
+| `SWARM_TOOL_STEPS` | 单个任务的工具调用步数上限 | 8 |
 
 ## 目录结构
 
 ```
-swarm/            编排核心（任务池、权限、投票、反偷懒、会话、工具）
+swarm/            编排核心（任务池、权限、投票、质量检查、会话、工具）
 ui/               本地 Web 控制台（server.py / index.html / watch_ui.py）
 swarms/           swarms 库源码
 assets/sci-fi/    概念视觉图
+assets/branding/  项目标识
 run_swarm.py      命令行入口（--goal / --resume / --append）
-start_swarm.bat   一键启动（Windows）
+start_swarm.bat   启动脚本（Windows）
 ```
 
-## 安全
+## 安全设计
 
-- 仓库内**不含**任何 API Key、会话数据或运行产物；`.env` 与数据目录均在程序目录之外
-- 密钥只写在 `<程序目录同级>/swarm_data/.env`，公开代码不会造成泄露
-- 删除会话 = 彻底删除该会话的任务状态、事件日志、沙箱草稿与交付文件
+- 仓库与发行包中不含任何密钥、会话数据或运行产物
+- 密钥与数据目录默认位于程序目录之外，代码可独立公开
+- 控制台只监听 `127.0.0.1`，不对外暴露端口
+- 删除会话时，该会话的任务状态、事件日志、临时草稿与交付文件一并移除
+- 提供 `check_before_push.ps1`，提交前扫描密钥与数据残留
 
 ## 状态
 
-个人项目，v1.0 开发中。问题与建议欢迎开 issue。
+v1.0.0，早期版本，优先支持 Windows，Python 3.11+。问题与建议请开 [issue](https://github.com/free666-chu/swarm-dispatch/issues)。
+
+<p align="center"><sub>English · 简体中文 · 繁體中文 · 日本語 &nbsp;|&nbsp; <a href="README.en.md">English</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a></sub></p>

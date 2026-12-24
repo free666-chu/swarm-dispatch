@@ -1,60 +1,105 @@
-# swarm-dispatch
+<p align="center">
+  <img src="assets/branding/logo.png" width="150" alt="swarm-dispatch">
+</p>
 
-**Choose your language · 选择语言 · 言語を選択：**
-[English](README.en.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md)
+<h1 align="center">swarm-dispatch</h1>
 
-> A swarm-style multi-agent collaboration system built on **swarms + DeepSeek**:
-> one request → task DAG → parallel workers → cross-review & voting → a single finished deliverable — with a local web console.
+<h3 align="center">Effortless Swarm Collaboration for Complex Tasks</h3>
 
-## Download
+<p align="center">
+  <a href="https://github.com/free666-chu/swarm-dispatch/releases/latest"><img src="https://img.shields.io/badge/release-v1.0.0-D4AF37?style=for-the-badge" alt="release"></a>
+  <img src="https://img.shields.io/badge/python-3.11%2B-3776AB?style=for-the-badge&amp;logo=python&amp;logoColor=white" alt="python">
+  <img src="https://img.shields.io/badge/platform-Windows-0078D4?style=for-the-badge" alt="platform">
+  <img src="https://img.shields.io/badge/agents-4%20roles-D4AF37?style=for-the-badge" alt="agents">
+  <img src="https://img.shields.io/badge/console-127.0.0.1%3A8848-1f1f1f?style=for-the-badge" alt="console">
+</p>
 
-Latest release: **[v1.0.0 source bundle](https://github.com/free666-chu/swarm-dispatch/releases/latest)** — about 2 MB, 428 files. Unzip, then follow *Quick start* below. It ships **without** a virtualenv, local models, any API key, or session data.
+<p align="center">
+  <a href="README.en.md"><img src="https://img.shields.io/badge/English-D4AF37?style=for-the-badge" alt="English"></a>
+  <a href="README.zh-CN.md"><img src="https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-1f1f1f?style=for-the-badge" alt="简体中文"></a>
+  <a href="README.zh-TW.md"><img src="https://img.shields.io/badge/%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87-1f1f1f?style=for-the-badge" alt="繁體中文"></a>
+  <a href="README.ja.md"><img src="https://img.shields.io/badge/%E6%97%A5%E6%9C%AC%E8%AA%9E-1f1f1f?style=for-the-badge" alt="日本語"></a>
+</p>
+
+<p align="center">
+  <a href="#what-it-is">What it is</a> ·
+  <a href="#capabilities">Capabilities</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#configuration">Configuration</a> ·
+  <a href="#security">Security</a> ·
+  <a href="https://github.com/free666-chu/swarm-dispatch/releases">Releases</a>
+</p>
+
+---
+
+## What it is
+
+Handing a request to a single model usually gives you one draft and no review. swarm-dispatch takes a different route: it decomposes the request into a dependency-aware task graph, distributes the tasks across multiple agents, has them cross-review each other's output, and consolidates the result into one document.
+
+Everything runs locally, with a web console bound to `127.0.0.1` where task states, event streams, and produced files are visible in one place.
+
+## Roles
+
+| Role | Responsibility |
+|:--|:--|
+| **Queen** | Decomposes the request into a task graph and states the acceptance criteria of each step |
+| **Builder** | Executes tasks in parallel; can call web search, code execution, and document or chart generation |
+| **Critic** | Checks whether output meets the bar and whether drafts repeat each other; votes among candidates |
+| **Recorder** | Merges the accepted results into one ready-to-use document |
+
+## When to use it
+
+- Long, multi-step tasks with dependencies: research reports, option comparisons, material organization, technology selection
+- Writing that benefits from repeated write–review–revise cycles
+- Workflows where stages should use different models: a strong model for decomposition and adjudication, fast models for bulk execution
+- Situations where data must stay on the local machine
+
+Not a good fit for: questions answerable in a single response, and latency-critical tasks.
+
+## Capabilities
+
+| Capability | Description |
+|:--|:--|
+| Task graph scheduling | A task with unmet dependencies never enters the queue, and no task is claimed twice |
+| Resume | Task graph and results are persisted; after interruption, work continues from the last checkpoint |
+| Appended requirements | New requirements can be added onto an existing graph; earlier results stay, and new tasks may depend on them |
+| Model routing | A different model per role or per agent, with automatic fallback when the primary fails |
+| Quality gates | Overly short, duplicated, or boilerplate output is requeued; candidates go through voting and adjudication |
+| Permission isolation | File reads, file writes, and network access are authorized separately |
+| Tool use | Web search, code execution, Excel / PPT / image generation |
+| Local console | Single-file page plus a stdlib HTTP server, bound to 127.0.0.1 only |
+| Data separation | Session data and keys live outside the program directory, so the code can be published independently |
+
+## How it works
+
+```
+request
+  │
+  ▼
+Queen decomposes ──► task graph (dependencies, resumable, appendable)
+  │
+  ├─► Builder A ─┐
+  ├─► Builder B ─┼─► Critic cross-review / voting ─► Recorder consolidates
+  └─► Builder C ─┘
+```
 
 ## Visuals
 
-Concept art for this project (AI-generated, black-gold sci-fi): swarm collaboration split into four images — network topology, command center, hive hardware, and the Queen herself.
+Concept art (AI-generated, black-and-gold sci-fi), expressing swarm collaboration from four angles.
 
 | | |
-|---|---|
+|:--:|:--:|
 | ![Swarm network](assets/sci-fi/01-swarm-network.jpg) | ![Command center](assets/sci-fi/02-command-center.jpg) |
-| **Swarm network** — a central Queen node fanning out to dozens of worker nodes, joined by golden energy lines: the shape of the task DAG | **Command center** — three holographic panels for the task graph, the code/data stream, and progress cards: the three-column local console |
+| **Swarm network** — a central node fanning out, worker nodes joined by energy lines | **Command center** — three panels: task graph, code and data streams, progress cards |
 | ![Hive armor](assets/sci-fi/03-hive-armor.jpg) | ![Mecha queen](assets/sci-fi/04-mecha-queen.jpg) |
-| **Hive armor** — circuits and fiber woven into hexagonal cells: the hard boundary of permission isolation and resource governance | **Mecha queen** — gold alloy body, an energy core in the abdomen, arcing wings: the Queen that decomposes and adjudicates |
-
-## How it runs
-
-```
-one request
-   │
-   ▼
- Queen ──► task DAG (dependencies kept, resumable, appendable)
-   │
-   ├─► Builder A ─┐
-   ├─► Builder B ─┼─► Critic cross-review / multi-vote ─► Recorder consolidates
-   └─► Builder C ─┘
-```
-
-- **Queen** — turns the request into a dependency-aware task graph with explicit requirements per step
-- **Builder** — runs in parallel and can actually search the web, execute code, and produce Excel / PPT / images
-- **Critic** — hunts for holes, scores consensus, and votes when several drafts compete
-- **Recorder** — consolidates everything into one deliverable-ready document
-
-## Features
-
-| Feature | What it does |
-|---|---|
-| Task DAG scheduling | A task never leaves the queue while its dependencies are open, and never gets claimed twice |
-| Three gates | Permission isolation (read / write / network split), anti-laziness (too short, duplicated, or boilerplate answers get requeued), and voting |
-| Long-running work | `--append` adds new requirements after an existing task graph; old results are kept and new tasks may depend on them |
-| Mixed models | Assign a different model per role or per agent, with automatic fallback when the primary fails |
-| Resume | `--resume` continues from the last checkpoint after the process is killed |
-| Data separation | Session data and keys live outside the program directory, so the code can be public |
-| Local console | Single-file page plus a stdlib HTTP server, bound to 127.0.0.1 only |
+| **Hive armor** — circuits and fiber inside hexagonal cells: the hard boundary of permissions and resources | **Mecha queen** — the scheduler that decomposes and adjudicates |
 
 ## Quick start
 
+Latest release: **[v1.0.0 source bundle](https://github.com/free666-chu/swarm-dispatch/releases/latest)** (about 2 MB). After unzipping:
+
 ```bash
-git clone https://github.com/free666-chu/swarm-dispatch.git
 cd swarm-dispatch
 
 python -m venv swarms/.venv
@@ -62,32 +107,48 @@ swarms/.venv/Scripts/activate          # Windows; macOS/Linux: source swarms/.ve
 pip install -r swarms/requirements.txt
 pip install -e swarms/
 
-# keys live outside the program directory and are never committed
+# keys and data live outside the program directory
 mkdir ../swarm_data && cp .env.example ../swarm_data/.env
 # edit ../swarm_data/.env and set DEEPSEEK_API_KEY
 
-python run_swarm.py --goal "describe what you want"
+python run_swarm.py --goal "write your request here"
 ```
 
-On Windows you can just double-click `start_swarm.bat` and open the local console from its menu (default http://127.0.0.1:8848).
+On Windows you can also double-click `start_swarm.bat` and launch the local console from its menu (default http://127.0.0.1:8848).
+
+## Configuration
+
+| Variable | Purpose | Default |
+|:--|:--|:--|
+| `DEEPSEEK_API_KEY` | Model service key | required |
+| `SWARM_MODEL_MAP` | Role / agent to model mapping (JSON) | empty, default model everywhere |
+| `SWARM_MODEL_FALLBACK` | Fallback model chain, comma separated | empty |
+| `SWARM_ENV_FILE` | Explicit config path | auto-discovered |
+| `SWARM_DATA_DIR` | Data directory | `swarm_data` next to the program directory |
+| `SWARM_TOOL_STEPS` | Tool-call budget per task | 8 |
 
 ## Layout
 
 ```
-swarm/            orchestration core (task pool, permissions, voting, anti-laziness, sessions, tools)
+swarm/            orchestration core (task pool, permissions, voting, quality checks, sessions, tools)
 ui/               local web console (server.py / index.html / watch_ui.py)
 swarms/           swarms library source
 assets/sci-fi/    concept visuals
+assets/branding/  project mark
 run_swarm.py      CLI entry (--goal / --resume / --append)
-start_swarm.bat   one-click launcher (Windows)
+start_swarm.bat   launcher (Windows)
 ```
 
 ## Security
 
-- The repo contains **no** API key, session data, or run output; `.env` and the data directory both live outside the program directory
-- Keys go only into `<parent-of-program>/swarm_data/.env`, so publishing the code leaks nothing
-- Deleting a session deletes that session's task state, event log, sandbox drafts, and deliverables — for good
+- Neither the repository nor the release bundle contains any key, session data, or run output
+- Keys and the data directory default to locations outside the program directory, so the code can be public
+- The console binds to `127.0.0.1` only and does not expose a port
+- Deleting a session removes that session's task state, event log, temporary drafts, and deliverables
+- `check_before_push.ps1` scans for leftover keys and data before a commit
 
 ## Status
 
-A personal project, v1.0 in progress. Issues and suggestions are welcome.
+v1.0.0, early stage, Windows-first, Python 3.11+. Issues and suggestions are welcome in the [issue tracker](https://github.com/free666-chu/swarm-dispatch/issues).
+
+<p align="center"><sub>English · 简体中文 · 繁體中文 · 日本語 &nbsp;|&nbsp; <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a></sub></p>
