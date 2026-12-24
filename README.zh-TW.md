@@ -7,12 +7,11 @@
 <h3 align="center">把複雜任務拆給一群 Agent：分工、互評、彙整成稿</h3>
 
 <p align="center">
-  <a href="https://github.com/free666-chu/swarm-dispatch/releases/latest"><img src="https://img.shields.io/badge/release-v1.0.0-D4AF37?style=for-the-badge" alt="release"></a>
+  <a href="https://github.com/free666-chu/swarm-dispatch/releases/latest"><img src="https://img.shields.io/badge/release-v1.0.1-D4AF37?style=for-the-badge" alt="release"></a>
   <img src="https://img.shields.io/badge/python-3.11%2B-3776AB?style=for-the-badge&amp;logo=python&amp;logoColor=white" alt="python">
   <img src="https://img.shields.io/badge/platform-Windows-0078D4?style=for-the-badge" alt="platform">
   <img src="https://img.shields.io/badge/agents-4%20roles-D4AF37?style=for-the-badge" alt="agents">
   <img src="https://img.shields.io/badge/console-127.0.0.1%3A8848-1f1f1f?style=for-the-badge" alt="console">
-  <img src="https://img.shields.io/badge/license-MIT-3DA639?style=for-the-badge" alt="license">
 </p>
 
 <p align="center">
@@ -98,7 +97,10 @@ Queen 拆解 ──► 任務圖（帶相依，可續跑、可追加）
 
 ## 快速開始
 
-最新發行版：**[v1.0.0 原始碼包](https://github.com/free666-chu/swarm-dispatch/releases/latest)**（約 2 MB），解壓後：
+最新發行版：**[v1.0.1 原始碼包](https://github.com/free666-chu/swarm-dispatch/releases/latest)**（約 2 MB），解壓後：
+**Windows 使用者不用打指令**：解壓後雙擊 `deploy.bat`，它會自動偵測並安裝 Python、建立虛擬環境、安裝相依套件、產生設定檔，最後詢問是否直接啟動控制台。
+
+以下為手動安裝（macOS / Linux，或想自己掌控每一步）：
 
 ```bash
 cd swarm-dispatch
@@ -150,6 +152,6 @@ start_swarm.bat   啟動腳本（Windows）
 
 ## 狀態
 
-v1.0.0，早期版本，優先支援 Windows，Python 3.11+。問題與建議請開 [issue](https://github.com/free666-chu/swarm-dispatch/issues)。
+v1.0.1，早期版本，優先支援 Windows，Python 3.11+。問題與建議請開 [issue](https://github.com/free666-chu/swarm-dispatch/issues)。
 
 <p align="center"><sub>English · 简体中文 · 繁體中文 · 日本語 &nbsp;|&nbsp; <a href="README.en.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a></sub></p>

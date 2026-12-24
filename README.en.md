@@ -7,12 +7,11 @@
 <h3 align="center">Effortless Swarm Collaboration for Complex Tasks</h3>
 
 <p align="center">
-  <a href="https://github.com/free666-chu/swarm-dispatch/releases/latest"><img src="https://img.shields.io/badge/release-v1.0.0-D4AF37?style=for-the-badge" alt="release"></a>
+  <a href="https://github.com/free666-chu/swarm-dispatch/releases/latest"><img src="https://img.shields.io/badge/release-v1.0.1-D4AF37?style=for-the-badge" alt="release"></a>
   <img src="https://img.shields.io/badge/python-3.11%2B-3776AB?style=for-the-badge&amp;logo=python&amp;logoColor=white" alt="python">
   <img src="https://img.shields.io/badge/platform-Windows-0078D4?style=for-the-badge" alt="platform">
   <img src="https://img.shields.io/badge/agents-4%20roles-D4AF37?style=for-the-badge" alt="agents">
   <img src="https://img.shields.io/badge/console-127.0.0.1%3A8848-1f1f1f?style=for-the-badge" alt="console">
-  <img src="https://img.shields.io/badge/license-MIT-3DA639?style=for-the-badge" alt="license">
 </p>
 
 <p align="center">
@@ -98,7 +97,10 @@ Concept art (AI-generated, black-and-gold sci-fi), expressing swarm collaboratio
 
 ## Quick start
 
-Latest release: **[v1.0.0 source bundle](https://github.com/free666-chu/swarm-dispatch/releases/latest)** (about 2 MB). After unzipping:
+Latest release: **[v1.0.1 source bundle](https://github.com/free666-chu/swarm-dispatch/releases/latest)** (about 2 MB). After unzipping:
+**On Windows, no terminal needed**: after unzipping, double-click `deploy.bat`. It detects and installs Python, creates the virtual environment, installs dependencies, generates the config file, and finally asks whether to launch the console.
+
+Manual setup (macOS / Linux, or if you prefer to control every step):
 
 ```bash
 cd swarm-dispatch
@@ -150,6 +152,6 @@ start_swarm.bat   launcher (Windows)
 
 ## Status
 
-v1.0.0, early stage, Windows-first, Python 3.11+. Issues and suggestions are welcome in the [issue tracker](https://github.com/free666-chu/swarm-dispatch/issues).
+v1.0.1, early stage, Windows-first, Python 3.11+. Issues and suggestions are welcome in the [issue tracker](https://github.com/free666-chu/swarm-dispatch/issues).
 
 <p align="center"><sub>English · 简体中文 · 繁體中文 · 日本語 &nbsp;|&nbsp; <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a></sub></p>
