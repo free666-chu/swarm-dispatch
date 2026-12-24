@@ -12,6 +12,7 @@
   <img src="https://img.shields.io/badge/platform-Windows-0078D4?style=for-the-badge" alt="platform">
   <img src="https://img.shields.io/badge/agents-4%20roles-D4AF37?style=for-the-badge" alt="agents">
   <img src="https://img.shields.io/badge/console-127.0.0.1%3A8848-1f1f1f?style=for-the-badge" alt="console">
+  <img src="https://img.shields.io/badge/license-MIT-3DA639?style=for-the-badge" alt="license">
 </p>
 
 <p align="center">
