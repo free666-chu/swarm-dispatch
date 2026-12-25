@@ -7,7 +7,7 @@
 <h3 align="center">把複雜任務拆給一群 Agent：分工、互評、彙整成稿</h3>
 
 <p align="center">
-  <a href="https://github.com/free666-chu/swarm-dispatch/releases/latest"><img src="https://img.shields.io/badge/release-v1.0.1-D4AF37?style=for-the-badge" alt="release"></a>
+  <a href="https://github.com/free666-chu/swarm-dispatch/releases/latest"><img src="https://img.shields.io/badge/release-v1.1.0-D4AF37?style=for-the-badge" alt="release"></a>
   <img src="https://img.shields.io/badge/python-3.11%2B-3776AB?style=for-the-badge&amp;logo=python&amp;logoColor=white" alt="python">
   <img src="https://img.shields.io/badge/platform-Windows-0078D4?style=for-the-badge" alt="platform">
   <img src="https://img.shields.io/badge/agents-4%20roles-D4AF37?style=for-the-badge" alt="agents">
@@ -95,9 +95,18 @@ Queen 拆解 ──► 任務圖（帶相依，可續跑、可追加）
 | ![蜂巢裝甲](assets/sci-fi/03-hive-armor.jpg) | ![機械蜂后](assets/sci-fi/04-mecha-queen.jpg) |
 | **蜂巢裝甲**：六邊形格柵中的電路與光纖，表達權限與資源的硬邊界 | **機械蜂后**：負責拆解與裁決的排程者形象 |
 
+## 執行模式
+
+| 模式 | 做什麼 | 產出 |
+|:--|:--|:--|
+| `standard`（預設） | Queen 拆圖 → Builder 並行寫 → Critic 評審 → Recorder 彙總 | 一份 Markdown 成稿 |
+| `harness` | 真正的 Agent 迴圈：思考 → 呼叫工具 → 看結果 → 繼續，直到任務完成 | 工作目錄裡真實存在的檔案 |
+
+Harness 模式可用工具：`list_dir` / `read_file` / `write_file` / `edit_file` / `run_python` / `run_python_file` / `run_shell` / `web_search` / `web_fetch` / `browser_dom` / `browser_screenshot` / `make_pptx` / `make_xlsx` / `make_image`；迴圈步數上限由 `SWARM_HARNESS_STEPS` 控制（預設 30）。最終回答只是簡潔彙報，成果必須落到檔案裡。
+
 ## 快速開始
 
-最新發行版：**[v1.0.1 原始碼包](https://github.com/free666-chu/swarm-dispatch/releases/latest)**（約 2 MB），解壓後：
+最新發行版：**[v1.1.0 原始碼包](https://github.com/free666-chu/swarm-dispatch/releases/latest)**（約 1.7 MB），解壓後：
 **Windows 使用者不用打指令**：解壓後雙擊 `deploy.bat`，它會自動偵測並安裝 Python、建立虛擬環境、安裝相依套件、產生設定檔，最後詢問是否直接啟動控制台。
 
 以下為手動安裝（macOS / Linux，或想自己掌控每一步）：
@@ -129,6 +138,7 @@ Windows 也可直接雙擊 `start_swarm.bat`，從選單啟動本機控制台（
 | `SWARM_ENV_FILE` | 指定設定檔路徑 | 自動尋找 |
 | `SWARM_DATA_DIR` | 資料目錄 | 程式目錄同層的 `swarm_data` |
 | `SWARM_TOOL_STEPS` | 單一任務的工具呼叫步數上限 | 8 |
+| `SWARM_HARNESS_STEPS` | Harness 模式的迴圈步數上限 | 30 |
 
 ## 目錄結構
 
@@ -152,6 +162,6 @@ start_swarm.bat   啟動腳本（Windows）
 
 ## 狀態
 
-v1.0.1，早期版本，優先支援 Windows，Python 3.11+。問題與建議請開 [issue](https://github.com/free666-chu/swarm-dispatch/issues)。
+v1.1.0，早期版本，優先支援 Windows，Python 3.11+。問題與建議請開 [issue](https://github.com/free666-chu/swarm-dispatch/issues)。
 
 <p align="center"><sub>English · 简体中文 · 繁體中文 · 日本語 &nbsp;|&nbsp; <a href="README.en.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a></sub></p>
