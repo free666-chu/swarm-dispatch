@@ -7,7 +7,7 @@
 <h3 align="center">複雑なタスクをエージェント群に：分担・相互レビュー・1 本の成果物へ</h3>
 
 <p align="center">
-  <a href="https://github.com/free666-chu/swarm-dispatch/releases/latest"><img src="https://img.shields.io/badge/release-v1.0.1-D4AF37?style=for-the-badge" alt="release"></a>
+  <a href="https://github.com/free666-chu/swarm-dispatch/releases/latest"><img src="https://img.shields.io/badge/release-v1.1.0-D4AF37?style=for-the-badge" alt="release"></a>
   <img src="https://img.shields.io/badge/python-3.11%2B-3776AB?style=for-the-badge&amp;logo=python&amp;logoColor=white" alt="python">
   <img src="https://img.shields.io/badge/platform-Windows-0078D4?style=for-the-badge" alt="platform">
   <img src="https://img.shields.io/badge/agents-4%20roles-D4AF37?style=for-the-badge" alt="agents">
@@ -95,9 +95,18 @@ Queen が分解 ──► タスクグラフ（依存つき、再開可・追記
 | ![ハイブ装甲](assets/sci-fi/03-hive-armor.jpg) | ![メカクイーン](assets/sci-fi/04-mecha-queen.jpg) |
 | **ハイブ装甲**：六角形の格子に埋め込まれた回路と光ファイバー。権限とリソースの硬い境界を表す | **メカクイーン**：分解と裁定を担うスケジューラの姿 |
 
+## 実行モード
+
+| モード | やること | 成果物 |
+|:--|:--|:--|
+| `standard`（既定） | Queen がタスクグラフ化 → Builder が並列執筆 → Critic がレビュー → Recorder が統合 | Markdown の完成稿 1 本 |
+| `harness` | 本物のエージェントループ：考える → ツールを呼ぶ → 結果を見る → 続ける、を完了まで | ワークスペース内に実在するファイル |
+
+Harness で使えるツール：`list_dir` / `read_file` / `write_file` / `edit_file` / `run_python` / `run_python_file` / `run_shell` / `web_search` / `web_fetch` / `browser_dom` / `browser_screenshot` / `make_pptx` / `make_xlsx` / `make_image`。ループ上限は `SWARM_HARNESS_STEPS`（既定 30）。最終回答は短い報告のみで、成果はファイルとして残します。
+
 ## クイックスタート
 
-最新リリース：**[v1.0.1 ソースパッケージ](https://github.com/free666-chu/swarm-dispatch/releases/latest)**（約 2 MB）。解凍後：
+最新リリース：**[v1.1.0 ソースパッケージ](https://github.com/free666-chu/swarm-dispatch/releases/latest)**（約 1.7 MB）。解凍後：
 **Windows ならコマンド不要**：解凍後に `deploy.bat` をダブルクリックしてください。Python の検出と導入、仮想環境の作成、依存関係のインストール、設定ファイルの生成を行い、最後にコンソールを起動するか確認します。
 
 以下は手動インストール（macOS / Linux、または各手順を自分で管理したい場合）：
@@ -129,6 +138,7 @@ Windows なら `start_swarm.bat` をダブルクリックし、メニューか�
 | `SWARM_ENV_FILE` | 設定ファイルのパスを明示 | 自動探索 |
 | `SWARM_DATA_DIR` | データディレクトリ | プログラムディレクトリ隣の `swarm_data` |
 | `SWARM_TOOL_STEPS` | 1 タスクあたりのツール呼び出し上限 | 8 |
+| `SWARM_HARNESS_STEPS` | Harness モードのループ上限ステップ数 | 30 |
 
 ## ディレクトリ構成
 
@@ -152,6 +162,6 @@ start_swarm.bat   起動スクリプト（Windows）
 
 ## ステータス
 
-v1.0.1、初期段階。Windows を優先、Python 3.11 以上。issue での報告・提案を歓迎します（[issues](https://github.com/free666-chu/swarm-dispatch/issues)）。
+v1.1.0、初期段階。Windows を優先、Python 3.11 以上。issue での報告・提案を歓迎します（[issues](https://github.com/free666-chu/swarm-dispatch/issues)）。
 
 <p align="center"><sub>English · 简体中文 · 繁體中文 · 日本語 &nbsp;|&nbsp; <a href="README.en.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a></sub></p>
