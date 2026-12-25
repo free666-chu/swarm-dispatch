@@ -7,7 +7,7 @@
 <h3 align="center">Effortless Swarm Collaboration for Complex Tasks</h3>
 
 <p align="center">
-  <a href="https://github.com/free666-chu/swarm-dispatch/releases/latest"><img src="https://img.shields.io/badge/release-v1.0.1-D4AF37?style=for-the-badge" alt="release"></a>
+  <a href="https://github.com/free666-chu/swarm-dispatch/releases/latest"><img src="https://img.shields.io/badge/release-v1.1.0-D4AF37?style=for-the-badge" alt="release"></a>
   <img src="https://img.shields.io/badge/python-3.11%2B-3776AB?style=for-the-badge&amp;logo=python&amp;logoColor=white" alt="python">
   <img src="https://img.shields.io/badge/platform-Windows-0078D4?style=for-the-badge" alt="platform">
   <img src="https://img.shields.io/badge/agents-4%20roles-D4AF37?style=for-the-badge" alt="agents">
@@ -95,9 +95,18 @@ Concept art (AI-generated, black-and-gold sci-fi), expressing swarm collaboratio
 | ![Hive armor](assets/sci-fi/03-hive-armor.jpg) | ![Mecha queen](assets/sci-fi/04-mecha-queen.jpg) |
 | **Hive armor** — circuits and fiber inside hexagonal cells: the hard boundary of permissions and resources | **Mecha queen** — the scheduler that decomposes and adjudicates |
 
+## Execution modes
+
+| Mode | What it does | Output |
+|:--|:--|:--|
+| `standard` (default) | Queen builds the task graph → Builders write in parallel → Critics review → Recorder merges | One finished Markdown document |
+| `harness` | A real agent loop: think → call a tool → read the result → continue, until the task is done | Real files in the workspace directory |
+
+Harness tools: `list_dir` / `read_file` / `write_file` / `edit_file` / `run_python` / `run_python_file` / `run_shell` / `web_search` / `web_fetch` / `browser_dom` / `browser_screenshot` / `make_pptx` / `make_xlsx` / `make_image`. The loop is capped by `SWARM_HARNESS_STEPS` (default 30). The final answer is only a short report — the work has to land in files.
+
 ## Quick start
 
-Latest release: **[v1.0.1 source bundle](https://github.com/free666-chu/swarm-dispatch/releases/latest)** (about 2 MB). After unzipping:
+Latest release: **[v1.1.0 source bundle](https://github.com/free666-chu/swarm-dispatch/releases/latest)** (about 1.7 MB). After unzipping:
 **On Windows, no terminal needed**: after unzipping, double-click `deploy.bat`. It detects and installs Python, creates the virtual environment, installs dependencies, generates the config file, and finally asks whether to launch the console.
 
 Manual setup (macOS / Linux, or if you prefer to control every step):
@@ -129,6 +138,7 @@ On Windows you can also double-click `start_swarm.bat` and launch the local cons
 | `SWARM_ENV_FILE` | Explicit config path | auto-discovered |
 | `SWARM_DATA_DIR` | Data directory | `swarm_data` next to the program directory |
 | `SWARM_TOOL_STEPS` | Tool-call budget per task | 8 |
+| `SWARM_HARNESS_STEPS` | Max agent-loop steps in harness mode | 30 |
 
 ## Layout
 
@@ -152,6 +162,6 @@ start_swarm.bat   launcher (Windows)
 
 ## Status
 
-v1.0.1, early stage, Windows-first, Python 3.11+. Issues and suggestions are welcome in the [issue tracker](https://github.com/free666-chu/swarm-dispatch/issues).
+v1.1.0, early stage, Windows-first, Python 3.11+. Issues and suggestions are welcome in the [issue tracker](https://github.com/free666-chu/swarm-dispatch/issues).
 
 <p align="center"><sub>English · 简体中文 · 繁體中文 · 日本語 &nbsp;|&nbsp; <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a></sub></p>
