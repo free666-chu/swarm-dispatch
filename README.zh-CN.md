@@ -46,7 +46,7 @@ swarm-dispatch 是一个跑在 Windows 本机的多智能体编排系统，构�
 
 全部在本机运行，配一个只监听 `127.0.0.1` 的网页控制台：任务状态、事件流、产出文件都在一处可见。会话数据与密钥存放在程序目录之外，代码可以独立公开发布。
 
-当前版本 **v1.2.0**：仓库自本次起直接包含 `swarm/`、`ui/` 与启动部署脚本的完整源码，Harness 模式改为基于 agent_sdk 引擎的原生工具调用。
+当前版本 **v1.2.1**：仓库自本次起直接包含 `swarm/`、`ui/` 与启动部署脚本的完整源码，Harness 模式改为基于 agent_sdk 引擎的原生工具调用。
 
 ---
 
@@ -102,7 +102,7 @@ Harness 模式下还多一个隐式角色：**架构师**（`swarm/planner.py`�
 
 循环步数上限由 `SWARM_HARNESS_STEPS` 控制（默认 30）；同一工具、同一参数连续调用到第 3 次会被拦下，要求换做法。
 
-> harness 模式依赖 `agent_sdk`（仿 Claude Agent SDK 的多模型 Agent 框架，未随本仓库分发）。把 `agent_sdk` 放在程序目录同级，或设置环境变量 `SWARM_AGENT_SDK_PATH` 指向它即可；缺失时 `standard` 模式不受影响。
+> harness 模式依赖 [`agent_sdk`](https://github.com/free666-chu/agent-sdk)（仿 Claude Agent SDK 的多模型 Agent 框架）。发行包里已带一份 `agent_sdk/`；从源码跑时执行 `git clone https://github.com/free666-chu/agent-sdk.git ../agent-sdk`，或设置 `SWARM_AGENT_SDK_PATH` 指向它。缺失时 `standard` 模式不受影响。
 
 ---
 
@@ -182,6 +182,9 @@ cd swarm-dispatch
 
 # swarms 框架源码不随仓库分发，单独拉取到 swarms/ 目录
 git clone https://github.com/kyegomez/swarms.git swarms
+
+# Harness 模式用的 agent_sdk，放在程序目录同级
+git clone https://github.com/free666-chu/agent-sdk.git ../agent-sdk
 
 python -m venv swarms/.venv
 swarms\.venv\Scripts\activate
@@ -267,6 +270,7 @@ run_swarm.py         命令行入口（--goal / --resume / --append）
 deploy.bat           一键部署（Windows）
 start_swarm.bat      启动脚本与菜单（Windows）
 swarms/              swarms 库源码（不随仓库分发，需自行拉取）
+../agent_sdk/        Harness 模式用的多模型 Agent 框架（发行包内为 agent_sdk/）
 ```
 
 数据目录（程序目录同级，不进版本库）：
@@ -293,7 +297,7 @@ swarm_data/
 | Python 3.11+ | 开发环境为 3.14 |
 | swarms 18.0.1 | 框架本体，需 `pip install -e swarms`，不随仓库分发 |
 | Microsoft Edge | 控制台用它打开页面与截图 |
-| agent_sdk | 仅 Harness 模式需要，未随仓库分发 |
+| agent_sdk | 仅 Harness 模式需要，独立仓库 [agent-sdk](https://github.com/free666-chu/agent-sdk)；发行包已内含 |
 | llama.cpp + GGUF 权重 | 可选，用于完全本地推理（放在 `models/` 目录） |
 | python-pptx / openpyxl | 可选，用于 PPT / Excel 产出 |
 

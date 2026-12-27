@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## v1.2.1 — 2026-12-27
+
+补齐 Harness 模式的运行前提，发行包改为开箱可跑。
+
+### 变更
+- 发行包内新增 `agent_sdk/` 目录：Harness 模式依赖的多模型 Agent 框架，此前需要用户自行准备，现在是解压即用。
+- `agent_sdk` 已单独开源：https://github.com/free666-chu/agent-sdk （v0.1.0，23 个文件，含 21 个单测）。
+- README（中/英/繁/日）与 `安装说明.md` 补充 agent_sdk 的位置与获取方式：放程序目录同级，或设 `SWARM_AGENT_SDK_PATH`。
+- 代码侧不变，`standard` 模式与旧会话目录继续兼容。
+
 ## v1.2.0 — 2026-12-27
 
 Harness 模式重做：从自研的工具循环换成「架构师拆任务 → 每任务一个独立 Agent 引擎并行 → 集成任务拼成品」。

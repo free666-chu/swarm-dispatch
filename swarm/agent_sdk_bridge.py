@@ -28,11 +28,22 @@ def ensure_path() -> str:
     global _SDK_ROOT
     if _SDK_ROOT:
         return _SDK_ROOT
+    # 已经 pip install 过 agent_sdk 的情况：直接用装好的那份
+    try:
+        import importlib.util as _ilu
+
+        _spec = _ilu.find_spec("agent_sdk")
+        if _spec and _spec.origin:
+            _SDK_ROOT = str(Path(_spec.origin).resolve().parent.parent)
+            return _SDK_ROOT
+    except Exception:  # noqa: BLE001
+        pass
     cands: List[str] = []
     envp = (os.getenv("SWARM_AGENT_SDK_PATH") or "").strip()
     if envp:
         cands.append(envp)
-    cands.append(str(config.HOME.parent / "agent_sdk"))
+    cands.append(str(config.HOME / "agent_sdk"))          # 发行包内自带的 agent_sdk/
+    cands.append(str(config.HOME.parent / "agent_sdk"))   # 放在程序目录同级
     for c in cands:
         try:
             p = Path(c).expanduser().resolve()
