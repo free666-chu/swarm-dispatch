@@ -102,7 +102,7 @@ Queen 拆解 ──► 任務圖（帶相依，可續跑、可追加）
 | `standard`（預設） | Queen 拆圖 → Builder 並行寫 → Critic 評審 → Recorder 彙總 | 一份 Markdown 成稿 |
 | `harness` | 架構師拆模組 → 每個模組一個獨立 Agent 引擎並行執行 → 整合任務拼成品 | 工作目錄裡真實存在的檔案與可驗證的執行結果 |
 
-Harness 模式於 v1.2 重做：架構師（`swarm/planner.py`）先把需求拆成 2-5 個模組任務，任務之間檔案不重疊、非整合任務寫死介面簽名，其中恰好一個是整合任務；每個任務各自擁有一個獨立 Agent 引擎（自己的迴圈、工具、工作階段記錄、系統提示詞），透過原生工具呼叫（Read / Write / Edit / Bash / Glob / Grep / WebSearch / WebFetch）完成工作，最後由整合任務接線並補冒煙測試。同一工具、同一參數連續呼叫到第 3 次會被攔下。需要 [`agent_sdk`](https://github.com/free666-chu/agent-sdk)：發行包內已附一份 `agent_sdk/`；由原始碼執行時可 `git clone https://github.com/free666-chu/agent-sdk.git ../agent-sdk`，或設定 `SWARM_AGENT_SDK_PATH`。迴圈步數上限由 `SWARM_HARNESS_STEPS` 控制（預設 30）。最終回答只是簡潔彙報，成果必須落到檔案裡。
+Harness 模式於 v1.2 重做：架構師（`swarm/planner.py`）先把需求拆成 2-5 個模組任務，任務之間檔案不重疊、非整合任務寫死介面簽名，其中恰好一個是整合任務；每個任務各自擁有一個獨立 Agent 引擎（自己的迴圈、工具、工作階段記錄、系統提示詞），透過原生工具呼叫（Read / Write / Edit / Bash / Glob / Grep / WebSearch / WebFetch）完成工作，最後由整合任務接線並補冒煙測試。同一工具、同一參數連續呼叫到第 3 次會被攔下。需要 `agent_sdk/`，自 v1.2.1 起已併入本倉庫（不再單獨發版）。查找順序：已 `pip install` 的 agent_sdk → `SWARM_AGENT_SDK_PATH` → 程式目錄下的 `agent_sdk/` → 程式目錄同層的 `agent_sdk/`。迴圈步數上限由 `SWARM_HARNESS_STEPS` 控制（預設 30）。最終回答只是簡潔彙報，成果必須落到檔案裡。
 
 ## 快速開始
 

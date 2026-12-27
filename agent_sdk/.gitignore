@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+.env
+.env.*
+!.env.example
+/demo_run/
+/demo_run_ex/
+sessions/
+*.log
+.DS_Store

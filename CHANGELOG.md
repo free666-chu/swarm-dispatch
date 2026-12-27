@@ -5,9 +5,10 @@
 补齐 Harness 模式的运行前提，发行包改为开箱可跑。
 
 ### 变更
-- 发行包内新增 `agent_sdk/` 目录：Harness 模式依赖的多模型 Agent 框架，此前需要用户自行准备，现在是解压即用。
-- `agent_sdk` 已单独开源：https://github.com/free666-chu/agent-sdk （v0.1.0，23 个文件，含 21 个单测）。
-- README（中/英/繁/日）与 `安装说明.md` 补充 agent_sdk 的位置与获取方式：放程序目录同级，或设 `SWARM_AGENT_SDK_PATH`。
+- `agent_sdk/` 并入本仓库，与 v1.2.1 同属一个版本，不再单独建仓库、不再单独发版本号。
+- 桥接层查找顺序固定为四级：已 `pip install` 的 agent_sdk → 环境变量 `SWARM_AGENT_SDK_PATH` → 程序目录下的 `agent_sdk/` → 程序目录同级的 `agent_sdk/`，命中条件是目录内存在 `agent_sdk/__init__.py`。
+- 发行包与源码树结构统一：解压后 `agent_sdk/` 位于顶层，与 `swarm/`、`ui/` 并列，Harness 模式开箱可跑。
+- README（中/英/繁/日）与 `安装说明.md` 去掉外链仓库与克隆步骤，改为「仓库自带、无需额外获取」。
 - 代码侧不变，`standard` 模式与旧会话目录继续兼容。
 
 ## v1.2.0 — 2026-12-27
