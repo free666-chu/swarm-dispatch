@@ -44,6 +44,7 @@ if (Test-Path -LiteralPath $asSrc) {
 
 # ---- swarms 库源码：只带 python 包 + 配置，不打包 .git / .venv / examples ----
 $swSrc = Join-Path $src 'swarms'
+if (-not (Test-Path -LiteralPath $swSrc) -and $env:SWARM_SWARMS_SRC) { $swSrc = $env:SWARM_SWARMS_SRC }
 if (-not (Test-Path -LiteralPath $swSrc)) { $swSrc = Join-Path (Split-Path -Parent $src) 'swarms' }
 if (Test-Path -LiteralPath $swSrc) {
   $swDst = Join-Path $stage 'swarms'
