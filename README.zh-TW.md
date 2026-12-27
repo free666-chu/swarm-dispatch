@@ -7,7 +7,7 @@
 <h3 align="center">把複雜任務拆給一群 Agent：分工、互評、彙整成稿</h3>
 
 <p align="center">
-  <a href="https://github.com/free666-chu/swarm-dispatch/releases/latest"><img src="https://img.shields.io/badge/release-v1.1.0-D4AF37?style=for-the-badge" alt="release"></a>
+  <a href="https://github.com/free666-chu/swarm-dispatch/releases/latest"><img src="https://img.shields.io/badge/release-v1.2.0-D4AF37?style=for-the-badge" alt="release"></a>
   <img src="https://img.shields.io/badge/python-3.11%2B-3776AB?style=for-the-badge&amp;logo=python&amp;logoColor=white" alt="python">
   <img src="https://img.shields.io/badge/platform-Windows-0078D4?style=for-the-badge" alt="platform">
   <img src="https://img.shields.io/badge/agents-4%20roles-D4AF37?style=for-the-badge" alt="agents">
@@ -100,13 +100,14 @@ Queen 拆解 ──► 任務圖（帶相依，可續跑、可追加）
 | 模式 | 做什麼 | 產出 |
 |:--|:--|:--|
 | `standard`（預設） | Queen 拆圖 → Builder 並行寫 → Critic 評審 → Recorder 彙總 | 一份 Markdown 成稿 |
-| `harness` | 真正的 Agent 迴圈：思考 → 呼叫工具 → 看結果 → 繼續，直到任務完成 | 工作目錄裡真實存在的檔案 |
+| `harness` | 架構師拆模組 → 每個模組一個獨立 Agent 引擎並行執行 → 整合任務拼成品 | 工作目錄裡真實存在的檔案與可驗證的執行結果 |
 
-Harness 模式可用工具：`list_dir` / `read_file` / `write_file` / `edit_file` / `run_python` / `run_python_file` / `run_shell` / `web_search` / `web_fetch` / `browser_dom` / `browser_screenshot` / `make_pptx` / `make_xlsx` / `make_image`；迴圈步數上限由 `SWARM_HARNESS_STEPS` 控制（預設 30）。最終回答只是簡潔彙報，成果必須落到檔案裡。
+Harness 模式於 v1.2 重做：架構師（`swarm/planner.py`）先把需求拆成 2-5 個模組任務，任務之間檔案不重疊、非整合任務寫死介面簽名，其中恰好一個是整合任務；每個任務各自擁有一個獨立 Agent 引擎（自己的迴圈、工具、工作階段記錄、系統提示詞），透過原生工具呼叫（Read / Write / Edit / Bash / Glob / Grep / WebSearch / WebFetch）完成工作，最後由整合任務接線並補冒煙測試。同一工具、同一參數連續呼叫到第 3 次會被攔下。需要 `agent_sdk`（放在程式目錄同層，或設定 `SWARM_AGENT_SDK_PATH`）。迴圈步數上限由 `SWARM_HARNESS_STEPS` 控制（預設 30）。最終回答只是簡潔彙報，成果必須落到檔案裡。
 
 ## 快速開始
 
-最新發行版：**[v1.1.0 原始碼包](https://github.com/free666-chu/swarm-dispatch/releases/latest)**（約 1.7 MB），解壓後：
+最新發行版：**[v1.2.0 原始碼包](https://github.com/free666-chu/swarm-dispatch/releases/latest)**（約 1.7 MB），解壓後：
+本倉庫自 v1.2 起同時包含完整原始碼：`swarm/`、`ui/`、`run_swarm.py` 與部署腳本。`swarms` 框架本身不入庫，需依下方說明自行 clone 到 `swarms/`。
 **Windows 使用者不用打指令**：解壓後雙擊 `deploy.bat`，它會自動偵測並安裝 Python、建立虛擬環境、安裝相依套件、產生設定檔，最後詢問是否直接啟動控制台。
 
 以下為手動安裝（macOS / Linux，或想自己掌控每一步）：
@@ -162,6 +163,6 @@ start_swarm.bat   啟動腳本（Windows）
 
 ## 狀態
 
-v1.1.0，早期版本，優先支援 Windows，Python 3.11+。問題與建議請開 [issue](https://github.com/free666-chu/swarm-dispatch/issues)。
+v1.2.0，早期版本，優先支援 Windows，Python 3.11+。版本變更見 [CHANGELOG.md](CHANGELOG.md)。問題與建議請開 [issue](https://github.com/free666-chu/swarm-dispatch/issues)。
 
 <p align="center"><sub>English · 简体中文 · 繁體中文 · 日本語 &nbsp;|&nbsp; <a href="README.en.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a></sub></p>

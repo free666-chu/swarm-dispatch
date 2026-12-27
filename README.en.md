@@ -7,7 +7,7 @@
 <h3 align="center">Effortless Swarm Collaboration for Complex Tasks</h3>
 
 <p align="center">
-  <a href="https://github.com/free666-chu/swarm-dispatch/releases/latest"><img src="https://img.shields.io/badge/release-v1.1.0-D4AF37?style=for-the-badge" alt="release"></a>
+  <a href="https://github.com/free666-chu/swarm-dispatch/releases/latest"><img src="https://img.shields.io/badge/release-v1.2.0-D4AF37?style=for-the-badge" alt="release"></a>
   <img src="https://img.shields.io/badge/python-3.11%2B-3776AB?style=for-the-badge&amp;logo=python&amp;logoColor=white" alt="python">
   <img src="https://img.shields.io/badge/platform-Windows-0078D4?style=for-the-badge" alt="platform">
   <img src="https://img.shields.io/badge/agents-4%20roles-D4AF37?style=for-the-badge" alt="agents">
@@ -100,13 +100,14 @@ Concept art (AI-generated, black-and-gold sci-fi), expressing swarm collaboratio
 | Mode | What it does | Output |
 |:--|:--|:--|
 | `standard` (default) | Queen builds the task graph → Builders write in parallel → Critics review → Recorder merges | One finished Markdown document |
-| `harness` | A real agent loop: think → call a tool → read the result → continue, until the task is done | Real files in the workspace directory |
+| `harness` | An architect splits the goal into module tasks → each task runs in its own agent engine, in parallel → an integration task assembles the result | Real files and verifiable runs inside the workspace |
 
-Harness tools: `list_dir` / `read_file` / `write_file` / `edit_file` / `run_python` / `run_python_file` / `run_shell` / `web_search` / `web_fetch` / `browser_dom` / `browser_screenshot` / `make_pptx` / `make_xlsx` / `make_image`. The loop is capped by `SWARM_HARNESS_STEPS` (default 30). The final answer is only a short report — the work has to land in files.
+Harness mode, rebuilt in v1.2: the architect (`swarm/planner.py`) splits the goal into 2-5 module tasks with non-overlapping files and fixed interface signatures, one of them an integration task; every task then gets its own agent engine (own loop, tools, session log, system prompt) and works through native tool calls — Read / Write / Edit / Bash / Glob / Grep / WebSearch / WebFetch — before the integration task wires the modules and adds a smoke test. Reaching the same tool with the same arguments three times in a row is blocked. Required: `agent_sdk`, placed next to the program directory or pointed to by `SWARM_AGENT_SDK_PATH`. Loop cap: `SWARM_HARNESS_STEPS` (default 30). The final answer is only a short report — the work has to land in files.
 
 ## Quick start
 
-Latest release: **[v1.1.0 source bundle](https://github.com/free666-chu/swarm-dispatch/releases/latest)** (about 1.7 MB). After unzipping:
+Latest release: **[v1.2.0 source bundle](https://github.com/free666-chu/swarm-dispatch/releases/latest)** (about 1.7 MB). After unzipping:
+The repository now also ships the full source: `swarm/`, `ui/`, `run_swarm.py` and the deploy scripts. The `swarms` framework itself is not vendored in git — clone it into `swarms/` as shown below.
 **On Windows, no terminal needed**: after unzipping, double-click `deploy.bat`. It detects and installs Python, creates the virtual environment, installs dependencies, generates the config file, and finally asks whether to launch the console.
 
 Manual setup (macOS / Linux, or if you prefer to control every step):
@@ -162,6 +163,6 @@ start_swarm.bat   launcher (Windows)
 
 ## Status
 
-v1.1.0, early stage, Windows-first, Python 3.11+. Issues and suggestions are welcome in the [issue tracker](https://github.com/free666-chu/swarm-dispatch/issues).
+v1.2.0, early stage, Windows-first, Python 3.11+. Changes are listed in [CHANGELOG.md](CHANGELOG.md). Issues and suggestions are welcome in the [issue tracker](https://github.com/free666-chu/swarm-dispatch/issues).
 
 <p align="center"><sub>English · 简体中文 · 繁體中文 · 日本語 &nbsp;|&nbsp; <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a></sub></p>

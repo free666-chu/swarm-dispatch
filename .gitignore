@@ -221,3 +221,18 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ---- swarm-dispatch 专属 ----
+swarms/
+models/
+llama.cpp/
+agent_workspace/
+swarm_data/
+sessions/
+swarm_run/
+*.pid
+*.lnk
+ui/watch.log
+ui/_p2.*
+ui/_probe.out
+last_run.log

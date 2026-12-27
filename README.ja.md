@@ -7,7 +7,7 @@
 <h3 align="center">複雑なタスクをエージェント群に：分担・相互レビュー・1 本の成果物へ</h3>
 
 <p align="center">
-  <a href="https://github.com/free666-chu/swarm-dispatch/releases/latest"><img src="https://img.shields.io/badge/release-v1.1.0-D4AF37?style=for-the-badge" alt="release"></a>
+  <a href="https://github.com/free666-chu/swarm-dispatch/releases/latest"><img src="https://img.shields.io/badge/release-v1.2.0-D4AF37?style=for-the-badge" alt="release"></a>
   <img src="https://img.shields.io/badge/python-3.11%2B-3776AB?style=for-the-badge&amp;logo=python&amp;logoColor=white" alt="python">
   <img src="https://img.shields.io/badge/platform-Windows-0078D4?style=for-the-badge" alt="platform">
   <img src="https://img.shields.io/badge/agents-4%20roles-D4AF37?style=for-the-badge" alt="agents">
@@ -100,13 +100,14 @@ Queen が分解 ──► タスクグラフ（依存つき、再開可・追記
 | モード | やること | 成果物 |
 |:--|:--|:--|
 | `standard`（既定） | Queen がタスクグラフ化 → Builder が並列執筆 → Critic がレビュー → Recorder が統合 | Markdown の完成稿 1 本 |
-| `harness` | 本物のエージェントループ：考える → ツールを呼ぶ → 結果を見る → 続ける、を完了まで | ワークスペース内に実在するファイル |
+| `harness` | アーキテクトがモジュールタスクへ分割 → 各タスクが独立したエージェントエンジンで並列実行 → 統合タスクが仕上げ | ワークスペース内に実在するファイルと検証可能な実行結果 |
 
-Harness で使えるツール：`list_dir` / `read_file` / `write_file` / `edit_file` / `run_python` / `run_python_file` / `run_shell` / `web_search` / `web_fetch` / `browser_dom` / `browser_screenshot` / `make_pptx` / `make_xlsx` / `make_image`。ループ上限は `SWARM_HARNESS_STEPS`（既定 30）。最終回答は短い報告のみで、成果はファイルとして残します。
+Harness モードは v1.2 で作り直しました。アーキテクト（`swarm/planner.py`）が要件を 2〜5 個のモジュールタスクに分割し（ファイルは重複させず、統合タスク以外はインターフェースを固定、統合タスクはちょうど 1 つ）、各タスクは独立したエージェントエンジン（独自のループ・ツール・セッション記録・システムプロンプト）を持ち、ネイティブなツール呼び出し（Read / Write / Edit / Bash / Glob / Grep / WebSearch / WebFetch）で作業します。最後に統合タスクが配線とスモークテストを行います。同じツールを同じ引数で 3 回続けて呼ぶと遮断されます。`agent_sdk` が必要で、プログラムディレクトリの隣に置くか `SWARM_AGENT_SDK_PATH` で指定します。ループ上限は `SWARM_HARNESS_STEPS`（既定 30）。最終回答は短い報告のみで、成果はファイルとして残します。
 
 ## クイックスタート
 
-最新リリース：**[v1.1.0 ソースパッケージ](https://github.com/free666-chu/swarm-dispatch/releases/latest)**（約 1.7 MB）。解凍後：
+最新リリース：**[v1.2.0 ソースパッケージ](https://github.com/free666-chu/swarm-dispatch/releases/latest)**（約 1.7 MB）。解凍後：
+v1.2 以降、このリポジトリには完全なソース（`swarm/`、`ui/`、`run_swarm.py`、デプロイスクリプト）も含まれます。`swarms` フレームワーク本体は同梱していないため、下記の手順で `swarms/` に clone してください。
 **Windows ならコマンド不要**：解凍後に `deploy.bat` をダブルクリックしてください。Python の検出と導入、仮想環境の作成、依存関係のインストール、設定ファイルの生成を行い、最後にコンソールを起動するか確認します。
 
 以下は手動インストール（macOS / Linux、または各手順を自分で管理したい場合）：
@@ -162,6 +163,6 @@ start_swarm.bat   起動スクリプト（Windows）
 
 ## ステータス
 
-v1.1.0、初期段階。Windows を優先、Python 3.11 以上。issue での報告・提案を歓迎します（[issues](https://github.com/free666-chu/swarm-dispatch/issues)）。
+v1.2.0、初期段階。Windows を優先、Python 3.11 以上。変更点は [CHANGELOG.md](CHANGELOG.md) を参照。issue での報告・提案を歓迎します（[issues](https://github.com/free666-chu/swarm-dispatch/issues)）。
 
 <p align="center"><sub>English · 简体中文 · 繁體中文 · 日本語 &nbsp;|&nbsp; <a href="README.en.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a></sub></p>
