@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/branding/logo.png" width="150" alt="swarm-dispatch">
+  <img src="https://cdn.jsdelivr.net/gh/free666-chu/swarm-dispatch@main/assets/branding/logo.png" width="150" alt="swarm-dispatch">
 </p>
 
 <h1 align="center">swarm-dispatch</h1>
@@ -90,9 +90,9 @@ Queen が分解 ──► タスクグラフ（依存つき、再開可・追記
 
 | | |
 |:--:|:--:|
-| ![スワームネットワーク](assets/sci-fi/01-swarm-network.jpg) | ![司令センター](assets/sci-fi/02-command-center.jpg) |
+| ![スワームネットワーク](https://cdn.jsdelivr.net/gh/free666-chu/swarm-dispatch@main/assets/sci-fi/01-swarm-network.jpg) | ![司令センター](https://cdn.jsdelivr.net/gh/free666-chu/swarm-dispatch@main/assets/sci-fi/02-command-center.jpg) |
 | **スワームネットワーク**：中央ノードから周囲へ広がり、実行ノードがエネルギー線で結ばれる | **司令センター**：タスクグラフ、コードとデータの流れ、進捗カードの 3 画面 |
-| ![ハイブ装甲](assets/sci-fi/03-hive-armor.jpg) | ![メカクイーン](assets/sci-fi/04-mecha-queen.jpg) |
+| ![ハイブ装甲](https://cdn.jsdelivr.net/gh/free666-chu/swarm-dispatch@main/assets/sci-fi/03-hive-armor.jpg) | ![メカクイーン](https://cdn.jsdelivr.net/gh/free666-chu/swarm-dispatch@main/assets/sci-fi/04-mecha-queen.jpg) |
 | **ハイブ装甲**：六角形の格子に埋め込まれた回路と光ファイバー。権限とリソースの硬い境界を表す | **メカクイーン**：分解と裁定を担うスケジューラの姿 |
 
 ## 実行モード

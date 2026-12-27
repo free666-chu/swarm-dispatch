@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/branding/logo.png" width="150" alt="swarm-dispatch">
+  <img src="https://cdn.jsdelivr.net/gh/free666-chu/swarm-dispatch@main/assets/branding/logo.png" width="150" alt="swarm-dispatch">
 </p>
 
 <h1 align="center">swarm-dispatch</h1>
@@ -90,9 +90,9 @@ Concept art (AI-generated, black-and-gold sci-fi), expressing swarm collaboratio
 
 | | |
 |:--:|:--:|
-| ![Swarm network](assets/sci-fi/01-swarm-network.jpg) | ![Command center](assets/sci-fi/02-command-center.jpg) |
+| ![Swarm network](https://cdn.jsdelivr.net/gh/free666-chu/swarm-dispatch@main/assets/sci-fi/01-swarm-network.jpg) | ![Command center](https://cdn.jsdelivr.net/gh/free666-chu/swarm-dispatch@main/assets/sci-fi/02-command-center.jpg) |
 | **Swarm network** — a central node fanning out, worker nodes joined by energy lines | **Command center** — three panels: task graph, code and data streams, progress cards |
-| ![Hive armor](assets/sci-fi/03-hive-armor.jpg) | ![Mecha queen](assets/sci-fi/04-mecha-queen.jpg) |
+| ![Hive armor](https://cdn.jsdelivr.net/gh/free666-chu/swarm-dispatch@main/assets/sci-fi/03-hive-armor.jpg) | ![Mecha queen](https://cdn.jsdelivr.net/gh/free666-chu/swarm-dispatch@main/assets/sci-fi/04-mecha-queen.jpg) |
 | **Hive armor** — circuits and fiber inside hexagonal cells: the hard boundary of permissions and resources | **Mecha queen** — the scheduler that decomposes and adjudicates |
 
 ## Execution modes

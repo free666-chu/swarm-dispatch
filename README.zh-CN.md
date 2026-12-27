@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/branding/logo.png" width="150" alt="swarm-dispatch">
+  <img src="https://cdn.jsdelivr.net/gh/free666-chu/swarm-dispatch@main/assets/branding/logo.png" width="150" alt="swarm-dispatch">
 </p>
 
 <h1 align="center">swarm-dispatch</h1>
@@ -153,9 +153,9 @@ Queen 拆解 ──► 任务图（带依赖，可续跑、可追加）
 
 | | |
 |:--:|:--:|
-| ![蜂群网络](assets/sci-fi/01-swarm-network.jpg) | ![指挥中心](assets/sci-fi/02-command-center.jpg) |
+| ![蜂群网络](https://cdn.jsdelivr.net/gh/free666-chu/swarm-dispatch@main/assets/sci-fi/01-swarm-network.jpg) | ![指挥中心](https://cdn.jsdelivr.net/gh/free666-chu/swarm-dispatch@main/assets/sci-fi/02-command-center.jpg) |
 | **蜂群网络**：中心节点向四周发散，执行节点由能量线连成拓扑 | **指挥中心**：任务图、代码与数据流、进度卡片三块屏 |
-| ![蜂巢装甲](assets/sci-fi/03-hive-armor.jpg) | ![机械蜂后](assets/sci-fi/04-mecha-queen.jpg) |
+| ![蜂巢装甲](https://cdn.jsdelivr.net/gh/free666-chu/swarm-dispatch@main/assets/sci-fi/03-hive-armor.jpg) | ![机械蜂后](https://cdn.jsdelivr.net/gh/free666-chu/swarm-dispatch@main/assets/sci-fi/04-mecha-queen.jpg) |
 | **蜂巢装甲**：六边形格栅中的电路与光纤，表达权限与资源的硬边界 | **机械蜂后**：负责拆解与裁决的调度者形象 |
 
 ---
