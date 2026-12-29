@@ -71,6 +71,60 @@ Not a good fit for: questions answerable in a single response, and latency-criti
 | Local console | Single-file page plus a stdlib HTTP server, bound to 127.0.0.1 only |
 | Data separation | Session data and keys live outside the program directory, so the code can be published independently |
 
+## Architecture history: two designs, one timeline
+
+The core was rebuilt in v1.2, so older write-ups describe a different system. The version number tells you which one you are reading.
+
+| Version | Date | Main architecture | Default mode | Source in repo |
+|:--|:--|:--|:--|:--|
+| v1.0.0 | 2026-12-24 | Four roles: Queen → Builder → Critic vote → Recorder | `standard` | No, shipped in the release package |
+| v1.0.1 | 2026-12-24 | Same (packaging and deploy fixes) | `standard` | No |
+| v1.1.0 | 2026-12-25 | Four roles by default, plus an early self-built Harness tool loop | `standard` | No |
+| v1.2.0 | 2026-12-27 | **Harness rebuilt**: architect splits modules → independent engines run in parallel → integration task closes out; four roles kept as `standard` | `standard` (switchable to `harness`) | Yes, `swarm/` and `ui/` committed |
+| v1.2.1 | 2026-12-27 | Same, with `agent_sdk` merged into the repo and a four-step lookup | Same | Yes, including `agent_sdk/` |
+
+### v1.0 – v1.1: four-role collaboration
+
+Requirement → **Queen** builds a task graph with dependencies → **Builder** instances claim tasks and write → **Critic** cross-reviews and votes across candidates → **Recorder** merges the winners into one document.
+
+The roles differ mainly in prompt and responsibility, and they interact by handing in drafts and reviewing them. The output is a Markdown document: no code is executed and no runnable files are produced. It suits long structured documents that split into 4–8 chapters: proposals, requirements, research reports, white papers.
+
+Code for v1.0.x and v1.1.0 shipped inside the release packages; the repository carried documentation and visuals only, which is why those READMEs talk about Queen / Builder / Critic / Recorder throughout.
+
+### From v1.2: architect plus independent engines
+
+Requirement → the **architect** (`swarm/planner.py`) splits it into 2–5 module tasks with non-overlapping files and fixed interface signatures, and names exactly one integration task → each task gets its own **AgentEngine** (its own loop, tool set, session record and system prompt) and works in parallel: read, write, run, fix → the **integration task** wires the modules together and runs a smoke test, leaving real files in the workspace.
+
+Members no longer score each other. Each is an independent unit of work, and "done" means the workspace contains real files that actually run; the final answer is only a short report.
+
+### Side by side
+
+| Aspect | v1.0 – v1.1 four roles | v1.2+ Harness |
+|:--|:--|:--|
+| Splitter | Queen, one task graph up front | Architect, 2–5 module tasks with fixed interfaces |
+| Execution unit | Builder, one shared prompt style | One AgentEngine per task, own loop / tools / session |
+| Collaboration | Drafts → cross-review → vote → merge | Parallel, non-overlapping files, integration at the end |
+| Output | One Markdown document | Real files and runnable results in the workspace |
+| Done means | Review score plus anti-laziness checks | Real files that run |
+| Typical work | Proposals, reports, white papers | Small engineering tasks, scripts, runnable prototypes |
+| Key code | `swarm/queen.py`, `workers.py`, `judge.py` | `swarm/planner.py`, `agent_sdk_bridge.py`, `agent_sdk/` |
+
+### Why the change
+
+- The old design used judgement as the collaboration mechanism: members reviewed and voted repeatedly, yet no member had an independent execution loop, and nothing produced could run.
+- Review and voting happened serially after writing, so longer tasks meant more waiting and more tokens.
+- In the new design each member is its own Harness: it reads, writes, runs and fixes by itself, and answers for whether the artifact works rather than whether someone else's draft is good.
+
+### Which one runs today
+
+- `SWARM_MODE=standard` is the default, i.e. the four-role flow; it is the easiest path for long documents.
+- Switch to `harness` for the new architecture; use it for engineering work.
+- v1.2.1 ships both, sharing the same configuration, session directory and local console.
+
+Quick tell: "task graph, Critics vote, Recorder merges" belongs to v1.0–v1.1; "architect splits modules, one engine per task, integration task" belongs to v1.2 and later.
+
+---
+
 ## How it works
 
 ```
